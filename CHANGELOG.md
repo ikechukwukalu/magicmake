@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fix generated update and delete request validation to use the same pluralized table name as the generated migration, so models with irregular plurals such as `Category` validate against `categories` instead of `categorys`.
+- Fix the single-artifact commands (`magic:controller`, `magic:contract`, `magic:repository`, `magic:service`, `magic:createRequest`, `magic:updateRequest`, `magic:deleteRequest`, `magic:readRequest`, `magic:factory`, and `magic:test`) to derive `--variable` and `--underscore` from the model name when omitted, instead of generating empty identifiers and unparsable tests. Explicit values still take precedence.
+- Add regression coverage for irregular plural table names and omitted single-artifact options.
+
 ## v5.1.0
 
 - Fix Standard and Repository generation in upgraded Laravel 11–13 applications that retain the legacy bootstrap structure and register providers through the canonical `config/app.php` provider merge list.
